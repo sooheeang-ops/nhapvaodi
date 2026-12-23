@@ -148,22 +148,19 @@
     box-shadow: 0 10px 22px rgba(84,130,180,.22), inset 0 0 0 2px #d7e9f8;
   }
   .burst-piece { position: fixed; z-index: 15; pointer-events: none; will-change: transform, opacity; }
-  .music-control { position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 12; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
-  .music-toggle {
-    min-height: 44px; padding: 10px 16px; border-radius: 999px; background: rgba(255,255,255,.96);
-    color: #2c5f8f; font-size: 14px; font-weight: 800;
-    box-shadow: 0 8px 20px rgba(84,130,180,.24), inset 0 0 0 2px #d7e9f8;
+  .music-control {
+    position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    z-index: 12; width: min(320px, calc(100vw - 32px));
+    padding: 6px; border-radius: 16px; background: rgba(255,255,255,.94);
+    box-shadow: 0 8px 20px rgba(84,130,180,.24);
   }
-  .music-panel { width: min(250px, calc(100vw - 32px)); padding: 8px; border-radius: 18px; background: #fff; box-shadow: 0 12px 30px rgba(40,65,100,.25); }
-  .music-panel[hidden] { display: none; }
-  .music-panel iframe { display: block; width: 100%; height: min(420px, 52vh); border: 0; border-radius: 12px; }
+  .music-control audio { display: block; width: 100%; height: 40px; }
 
   @media (max-height: 640px) {
     .stage { padding-top: 46px; }
     .mascot-wrap { width: clamp(166px, 43vw, 206px); margin-top: 4px; }
     h1 { font-size: clamp(25px, 7vw, 34px); }
     .house { width: 118px; } .tree { width: 108px; }
-    .music-panel iframe { height: min(320px, 45vh); }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
@@ -520,10 +517,10 @@
 </main>
 
 <aside class="music-control" aria-label="Nhạc Noel">
-  <div class="music-panel" id="musicPanel" hidden>
-    <iframe id="musicFrame" title="Nhạc từ TikTok" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
-  </div>
-  <button class="music-toggle" id="musicToggle" type="button" aria-expanded="false" aria-controls="musicPanel">🎵 Bật nhạc</button>
+  <audio controls autoplay loop preload="auto" aria-label="Nhạc nền Noel">
+    <source src="SnapTik_L_c_g_p_nhau_con_tim_n_i_kh_ng_n_n_l_i_xuhuongt.mp3" type="audio/mpeg">
+    Trình duyệt của bạn không hỗ trợ phát âm thanh.
+  </audio>
 </aside>
 
 <script>
@@ -540,19 +537,6 @@
   var attempts = 0, done = false, idleTimers = [], suppressClick = false, proximityArmed = true;
   var yesOrigin = null, coverTimer = null;
   var FULL_AT = 7; /* green chases needed for red to cover the screen */
-  var musicToggle = document.getElementById("musicToggle");
-  var musicPanel = document.getElementById("musicPanel");
-  var musicFrame = document.getElementById("musicFrame");
-  var musicUrl = "https://www.tiktok.com/player/v1/7702835976741145862?autoplay=1&loop=1&music_info=0&description=0";
-
-  musicToggle.addEventListener("click", function () {
-    var opening = musicPanel.hidden;
-    musicPanel.hidden = !opening;
-    musicToggle.setAttribute("aria-expanded", String(opening));
-    musicToggle.textContent = opening ? "✕ Tắt nhạc" : "🎵 Bật nhạc";
-    if (opening) musicFrame.src = musicUrl;
-    else musicFrame.removeAttribute("src");
-  });
 
   /* ---------- speech + mood ---------- */
   function say(text, mood) {
